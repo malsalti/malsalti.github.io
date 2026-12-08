@@ -280,7 +280,7 @@ a:focus-visible {
 .introduction {
   display: grid;
   grid-template-columns: 200px 1fr;
-  gap: 34px;
+  gap: 16px;
   align-items: end;
   margin-bottom: 50px;
 }
