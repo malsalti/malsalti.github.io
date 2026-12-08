@@ -1199,24 +1199,58 @@ a:focus-visible,
   color: var(--accent-hover);
 }
 
-/* Theme button */
 .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin: 20px 8px 0;
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--accent-light);
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--text);
   font: inherit;
   font-size: 0.88rem;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.theme-toggle:hover {
-  border-color: var(--accent);
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  height: 26px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+
+.theme-switch::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.theme-toggle[aria-checked="true"] .theme-switch::before {
+  transform: translateX(22px);
 }
 
 .theme-toggle:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch::before {
+    transition: none;
+  }
 }
