@@ -14,13 +14,16 @@
   }
 
   function applyTheme(theme) {
-    root.dataset.theme = theme;
+  root.dataset.theme = theme;
+  const isDark = theme === "dark";
 
-    document.querySelectorAll(".theme-toggle").forEach(button => {
-      button.hidden = false;
-      button.setAttribute("aria-pressed", String(theme === "dark"));
-    });
-  }
+  document.querySelectorAll(".theme-toggle").forEach(button => {
+    button.hidden = false;
+    button.setAttribute("aria-checked", String(isDark));
+    button.querySelector(".theme-label").textContent =
+      isDark ? "Dark" : "Light";
+  });
+}
 
   // Set the theme before the page is displayed.
   applyTheme(savedTheme || (preference.matches ? "dark" : "light"));
