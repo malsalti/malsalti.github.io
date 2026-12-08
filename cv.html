@@ -19,7 +19,12 @@
         <a href="service.html">Service</a>
         <a class="current" href="cv.html">CV</a>
       </nav>
-      <button class="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
+      <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark theme" hidden>
+        <span class="theme-switch" aria-hidden="true"></span>
+        <span aria-hidden="true">
+          Theme: <span class="theme-label">Light</span>
+        </span>
+      </button>
       <div class="sidebar-group">
         <p class="sidebar-heading">Academic profiles</p>
         <a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=Eq-fD5sAAAAJ&amp;hl=en">Google Scholar</a>
