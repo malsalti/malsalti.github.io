@@ -1166,3 +1166,57 @@ footer {
     padding-left: 5px;
   }
 }
+
+/* Theme colors */
+:root {
+  color-scheme: light;
+  --surface: #fbfdfe;
+  --accent-hover: #204f60;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #151a1e;
+  --text: #e5ebef;
+  --muted: #a5b2bb;
+  --accent: #82c5da;
+  --accent-light: #253740;
+  --border: #3a4952;
+  --surface: #1d252b;
+  --accent-hover: #b6e4f2;
+}
+
+/* Replace the fixed light backgrounds used by these elements */
+.citation-widget,
+.course-card,
+.course-equation {
+  background: var(--surface);
+}
+
+a:hover,
+a:focus-visible,
+.research-disclosure > summary:hover .research-summary-question {
+  color: var(--accent-hover);
+}
+
+/* Theme button */
+.theme-toggle {
+  margin: 20px 8px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--accent-light);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
