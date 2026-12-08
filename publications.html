@@ -6,6 +6,20 @@
   <meta name="description" content="Publications by Dr.-Ing. Mohammad Alsalti">
   <title>Publications | Mohammad Alsalti</title>
   <link rel="stylesheet" href="style.css?v=20260729">
+  <style>
+    /* Automatically allocate a column for each year. */
+    .citation-bars {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(28px, 1fr);
+      overflow-x: auto;
+    }
+
+    .citation-bar {
+      height: var(--bar-height, 0%);
+      min-height: 0;
+    }
+  </style>
 </head>
 <body>
   <div class="page">
@@ -124,7 +138,7 @@
               >
                 <div class="citation-bar-item">
                   <div class="citation-bar-column">
-                    <span class="citation-bar" style="--bar-height: 4%;">
+                    <span class="citation-bar">
                       <span class="citation-bar-value">5</span>
                     </span>
                   </div>
@@ -132,7 +146,7 @@
                 </div>
                 <div class="citation-bar-item">
                   <div class="citation-bar-column">
-                    <span class="citation-bar" style="--bar-height: 17%;">
+                    <span class="citation-bar">
                       <span class="citation-bar-value">23</span>
                     </span>
                   </div>
@@ -140,7 +154,7 @@
                 </div>
                 <div class="citation-bar-item">
                   <div class="citation-bar-column">
-                    <span class="citation-bar" style="--bar-height: 37%;">
+                    <span class="citation-bar">
                       <span class="citation-bar-value">51</span>
                     </span>
                   </div>
@@ -148,7 +162,7 @@
                 </div>
                 <div class="citation-bar-item">
                   <div class="citation-bar-column">
-                    <span class="citation-bar" style="--bar-height: 64%;">
+                    <span class="citation-bar">
                       <span class="citation-bar-value">90</span>
                     </span>
                   </div>
@@ -156,7 +170,7 @@
                 </div>
                 <div class="citation-bar-item">
                   <div class="citation-bar-column">
-                    <span class="citation-bar" style="--bar-height: 100%;">
+                    <span class="citation-bar">
                       <span class="citation-bar-value">137</span>
                     </span>
                   </div>
@@ -164,7 +178,7 @@
                 </div>
                 <div class="citation-bar-item">
                   <div class="citation-bar-column">
-                    <span class="citation-bar citation-bar-current" style="--bar-height: 130%;">
+                    <span class="citation-bar citation-bar-current">
                       <span class="citation-bar-value">178</span>
                     </span>
                   </div>
@@ -181,5 +195,31 @@
       <footer><p>Last updated: November 2026</p></footer>
     </main>
   </div>
+  <script>
+    // Update the visible citation counts in the HTML above; heights are automatic.
+    // To add a year, copy a citation-bar-item and edit its year and count.
+    document.querySelectorAll(".citation-bars").forEach(chart => {
+      const items = [...chart.querySelectorAll(".citation-bar-item")];
+      const counts = items.map(item => {
+        const value = Number(
+          item.querySelector(".citation-bar-value").textContent.trim().replace(/,/g, "")
+        );
+        return Number.isFinite(value) && value >= 0 ? value : 0;
+      });
+      const maximum = Math.max(1, ...counts);
+
+      items.forEach((item, index) => {
+        item.querySelector(".citation-bar").style.setProperty(
+          "--bar-height", `${100 * counts[index] / maximum}%`
+        );
+      });
+
+      // Keep the screen-reader description consistent with the displayed data.
+      chart.setAttribute("aria-label", "Annual citations: " + items.map((item, index) => {
+        const year = item.querySelector(".citation-bar-year").textContent.trim();
+        return `${year.replace("*", " year to date")}, ${counts[index]}`;
+      }).join("; ") + ".");
+    });
+  </script>
 </body>
 </html>
